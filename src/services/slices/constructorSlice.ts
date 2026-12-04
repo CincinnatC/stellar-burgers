@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { TConstructorState, TConstructorIngredient } from '@/utils/types';
 import type { PayloadAction } from '@reduxjs/toolkit';
 
-const initialState: TConstructorState = {
+export const initialState: TConstructorState = {
   bun: null,
   ingredients: [],
 };
@@ -26,7 +26,15 @@ export const constructorSlice = createSlice({
     },
     moveIngredient: (state, action: PayloadAction<{ from: number; to: number }>) => {
       const { from, to } = action.payload;
-      if (from === to || to < 0 || to >= state.ingredients.length) return;
+      if (
+        from < 0 ||
+        from >= state.ingredients.length ||
+        to < 0 ||
+        to >= state.ingredients.length ||
+        from === to
+      ) {
+        return;
+      }
       const [moved] = state.ingredients.splice(from, 1);
       state.ingredients.splice(to, 0, moved);
     },

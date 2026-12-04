@@ -60,6 +60,7 @@ export const BurgerConstructor = (): React.JSX.Element | null => {
       orderModalData={orderModalData}
       onOrderClick={onOrderClick}
       closeOrderModal={closeOrderModal}
+      data-testid="burger-constructor"
     />
   );
 };
