@@ -6,7 +6,9 @@ import {
   removeIngredient,
   moveIngredient,
   clearConstructor,
+  initialState as constructorInitialState
 } from './constructorSlice';
+
 import type { TConstructorIngredient } from '@utils-types';
 
 const mockBun: TConstructorIngredient = {
@@ -47,20 +49,14 @@ const mockIngredient2: TConstructorIngredient = {
 
 describe('constructorReducer', () => {
   test('Устанавливает булочку в конструктор', () => {
-    const state = constructorReducer(
-      undefined,
-      setBun(mockBun)
-    );
+    const state = constructorReducer(undefined, setBun(mockBun));
 
     expect(state.bun).toEqual(mockBun);
     expect(state.ingredients).toEqual([]);
   });
 
   test('Добавляет ингредиент в конструктор', () => {
-    const state = constructorReducer(
-      undefined,
-      addIngredient(mockIngredient)
-    );
+    const state = constructorReducer(undefined, addIngredient(mockIngredient));
 
     expect(state.ingredients).toEqual([mockIngredient]);
     expect(state.bun).toBeNull();
@@ -69,14 +65,14 @@ describe('constructorReducer', () => {
   test('Удаляет ингредиент из конструктора', () => {
     const initialState = {
       bun: mockBun,
-      ingredients: [mockIngredient],
+      ingredients: [mockIngredient, mockIngredient2],
     };
     const state = constructorReducer(
       initialState,
       removeIngredient(mockIngredient.id)
     );
 
-    expect(state.ingredients).toEqual([]);
+    expect(state.ingredients).toEqual([mockIngredient2]);
     expect(state.bun).toEqual(mockBun);
   });
 
@@ -85,25 +81,16 @@ describe('constructorReducer', () => {
       bun: null,
       ingredients: [mockIngredient, mockIngredient2],
     };
-    const state = constructorReducer(
-      initialState,
-      moveIngredient({ from: 0, to: 1 })
-    );
+    const state = constructorReducer(initialState, moveIngredient({ from: 0, to: 1 }));
 
-    expect(state.ingredients).toEqual([
-      mockIngredient2,
-      mockIngredient,
-    ]);
+    expect(state.ingredients).toEqual([mockIngredient2, mockIngredient]);
   });
   test('Очищает конструктор', () => {
     const initialState = {
       bun: mockBun,
       ingredients: [mockIngredient, mockIngredient2],
     };
-    const state = constructorReducer(
-      initialState,
-      clearConstructor()
-    );
+    const state = constructorReducer(initialState, clearConstructor());
 
     expect(state).toEqual({
       bun: null,
@@ -114,10 +101,7 @@ describe('constructorReducer', () => {
   test('Возвращает начальное состояние при вызове с undefined', () => {
     const state = constructorReducer(undefined, { type: 'kakoy-to' });
 
-    expect(state).toEqual({
-      bun: null,
-      ingredients: [],
-    });
+    expect(state).toEqual(constructorInitialState);
   });
 
   test('Не изменяет состояние при неизвестном action', () => {
@@ -135,10 +119,7 @@ describe('constructorReducer', () => {
       bun: null,
       ingredients: [mockIngredient, mockIngredient2],
     };
-    const state = constructorReducer(
-      initialState,
-      moveIngredient({ from: 0, to: 0 })
-    );
+    const state = constructorReducer(initialState, moveIngredient({ from: 0, to: 0 }));
 
     expect(state.ingredients).toEqual(initialState.ingredients);
   });
@@ -148,10 +129,7 @@ describe('constructorReducer', () => {
       bun: null,
       ingredients: [mockIngredient, mockIngredient2],
     };
-    const state = constructorReducer(
-      initialState,
-      moveIngredient({ from: 0, to: -1 })
-    );
+    const state = constructorReducer(initialState, moveIngredient({ from: 0, to: -1 }));
 
     expect(state.ingredients).toEqual(initialState.ingredients);
   });
@@ -161,10 +139,7 @@ describe('constructorReducer', () => {
       bun: null,
       ingredients: [mockIngredient, mockIngredient2],
     };
-    const state = constructorReducer(
-      initialState,
-      moveIngredient({ from: 0, to: 2 })
-    );
+    const state = constructorReducer(initialState, moveIngredient({ from: 0, to: 2 }));
 
     expect(state.ingredients).toEqual(initialState.ingredients);
   });
@@ -174,10 +149,7 @@ describe('constructorReducer', () => {
       bun: null,
       ingredients: [mockIngredient, mockIngredient2],
     };
-    const state = constructorReducer(
-      initialState,
-      moveIngredient({ from: 5, to: 0 })
-    );
+    const state = constructorReducer(initialState, moveIngredient({ from: 5, to: 0 }));
 
     expect(state.ingredients).toEqual(initialState.ingredients);
   });

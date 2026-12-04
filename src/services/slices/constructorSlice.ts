@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { TConstructorState, TConstructorIngredient } from '@/utils/types';
 import type { PayloadAction } from '@reduxjs/toolkit';
 
-const initialState: TConstructorState = {
+export const initialState: TConstructorState = {
   bun: null,
   ingredients: [],
 };

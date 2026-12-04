@@ -1,8 +1,7 @@
 import { describe, test, expect } from '@jest/globals';
-import {
-  ingredientsReducer,
-  fetchIngredients
-} from './ingredientsSlice';
+
+import { ingredientsReducer, fetchIngredients, initialState as ingredientsInitialState } from './ingredientsSlice';
+
 import type { TIngredient } from '@utils-types';
 
 const mockIngredient: TIngredient = {
@@ -25,11 +24,7 @@ describe('ingredientsReducer', () => {
   test('Возвращает начальное состояние при вызове с undefined', () => {
     const state = ingredientsReducer(undefined, { type: 'Неизвестный экшен' });
 
-    expect(state).toEqual({
-      ingredients: [],
-      isLoading: false,
-      error: null,
-    });
+    expect(state).toEqual(ingredientsInitialState);
   });
 
   test('Не изменяет состояние при неизвестном action', () => {
@@ -47,10 +42,7 @@ describe('ingredientsReducer', () => {
   });
 
   test('Устанавливает isLoading в true при pending', () => {
-    const state = ingredientsReducer(
-      undefined,
-      fetchIngredients.pending('kakoy-to-id')
-    );
+    const state = ingredientsReducer(undefined, fetchIngredients.pending('kakoy-to-id'));
 
     expect(state.isLoading).toBe(true);
     expect(state.ingredients).toEqual([]);
@@ -79,10 +71,7 @@ describe('ingredientsReducer', () => {
         isLoading: true,
         error: null,
       },
-      fetchIngredients.rejected(
-        new Error('Ошибка загрузки ингредиентов'),
-        'kakoy-to-id'
-      )
+      fetchIngredients.rejected(new Error('Ошибка загрузки ингредиентов'), 'kakoy-to-id')
     );
 
     expect(state.isLoading).toBe(false);
